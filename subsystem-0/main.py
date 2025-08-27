@@ -27,14 +27,13 @@ while True:
             print("Verbunden")
 
         try:
-
-            sock.send(b"Hallo Server")
+            sock.send([1])
 
             data = sock.recv(1024)
             if data:
                 print("Empfangen:", data)
         except OSError:
-            print("Keine Daten oder Verbindung verloren")
+            print("Verbindung geschlossen")
             sock.close()
             sock = None
 
